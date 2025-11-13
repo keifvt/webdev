@@ -1,0 +1,166 @@
+/* Styles for new course-detail.html page */
+
+.course-detail-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-right: 1rem; /* For scrollbar */
+    overflow-y: auto;
+}
+
+.course-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.back-link {
+    font-size: 2.5rem;
+    font-weight: 300;
+    text-decoration: none;
+    color: #333;
+    padding-bottom: 0.5rem;
+}
+
+.course-header-content {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.course-icon-placeholder {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.5rem;
+    background-color: #eee;
+    /* Placeholder for the icon from your image */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23888"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg>');
+    background-size: 60%;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1px solid #ddd;
+}
+
+.course-detail-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.course-detail-header .btn {
+    flex-shrink: 0; /* Don't shrink the button */
+}
+
+.course-info-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-top: 4px solid var(--course-color, #eee); /* Will be set by JS */
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.info-item span {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.info-item strong {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.course-tabs {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 2px solid #eee;
+}
+
+.tab-link {
+    border: none;
+    background: none;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #6c757d;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+.tab-link:hover {
+    color: #111;
+}
+
+.tab-link.active {
+    color: var(--course-color, #111);
+    border-bottom-color: var(--course-color, #111);
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+.todo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.todo-header select {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+}
+
+.task-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* From your image: "No tasks to accomplish" */
+.no-tasks-message {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #888;
+}
+
+.no-tasks-message::before {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1rem auto;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23aaa"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM5 19V5h14v14H5z"/><path d="M12 10.55c.69 0 1.25-.56 1.25-1.25s-.56-1.25-1.25-1.25-1.25.56-1.25 1.25.56 1.25 1.25 1.25zM12 16.55c.69 0 1.25-.56 1.25-1.25s-.56-1.25-1.25-1.25-1.25.56-1.25 1.25.56 1.25 1.25 1.25zM12 13.55c.69 0 1.25-.56 1.25-1.25s-.56-1.25-1.25-1.25-1.25.56-1.25 1.25.56 1.25 1.25 1.25z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.6;
+}
+
+/* We need to use the task-card style from tasks.css */
+/* Make sure tasks.css is loaded BEFORE this file if you override anything */
+.task-list-container .task-card {
+    grid-template-columns: auto 1fr; /* Simpler 2-column layout */
+}
+.task-list-container .task-priority {
+    grid-column: 2 / 3;
+    grid-row: 4 / 5;
+    justify-self: start;
+}
